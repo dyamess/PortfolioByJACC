@@ -8,33 +8,35 @@
 <meta property="og:title" content="James Adrian Castro Celestino — Software Engineer">
 <meta property="og:description" content="Lead developer of amgroup.asia. ICT Support Specialist and Software Engineer.">
 <meta property="og:image" content="assets/img/logo-512.png">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#070b16">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
   :root {
-    --bg: #0a0a0a; --text: #ededed; --muted: #a1a1a1; --faint: #6b6b6b; --line: #232323;
-    --hover: rgba(255, 255, 255, .035); --hover-line: rgba(255, 255, 255, .08); --tag: rgba(255, 255, 255, .06);
-    --spot: rgba(255, 255, 255, .045);
+    --bg: #070b16; --text: #e8eeff; --muted: #9aa6c8; --faint: #5d6890; --line: #18213d;
+    --accent: #4f8cff; --accent-2: #38bdf8; --on-accent: #050914;
+    --hover: rgba(79, 140, 255, .06); --hover-line: rgba(79, 140, 255, .22); --tag: rgba(79, 140, 255, .12);
+    --spot: rgba(56, 120, 255, .10);
   }
   [data-theme="light"] {
-    --bg: #fafafa; --text: #111111; --muted: #555555; --faint: #8a8a8a; --line: #e4e4e4;
-    --hover: rgba(0, 0, 0, .03); --hover-line: rgba(0, 0, 0, .07); --tag: rgba(0, 0, 0, .05);
-    --spot: rgba(0, 0, 0, .035);
+    --bg: #f4f7ff; --text: #0d1530; --muted: #4a5578; --faint: #8b95b5; --line: #dde4f5;
+    --accent: #2563eb; --accent-2: #0284c7; --on-accent: #ffffff;
+    --hover: rgba(37, 99, 235, .05); --hover-line: rgba(37, 99, 235, .18); --tag: rgba(37, 99, 235, .09);
+    --spot: rgba(37, 99, 235, .06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--muted); font: 16px/1.65 Geist, Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--muted); font: 16.5px/1.65 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  ::selection { background: var(--text); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
-  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+  .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
   .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   strong { color: var(--text); font-weight: 500; }
 
@@ -42,23 +44,27 @@
   .spot { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
           background: radial-gradient(560px circle at var(--x, 50%) var(--y, 30%), var(--spot), transparent 70%); }
 
+  body::before { content: ""; position: fixed; top: -320px; left: -200px; width: 900px; height: 700px; z-index: 0; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent); filter: blur(20px); }
+  [data-theme="light"] body::before { opacity: .55; }
   .page { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; }
 
   /* ---------- left column ---------- */
   .side { position: sticky; top: 0; height: 100vh; padding: 88px 0 64px; display: flex; flex-direction: column; justify-content: space-between; }
   .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); margin-bottom: 22px; }
-  h1 { color: var(--text); font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.045em; }
+  h1 { font-size: 46px; line-height: 1.06; font-weight: 700; letter-spacing: -.035em; color: var(--text);
+       background: linear-gradient(100deg, var(--text) 35%, var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .title { color: var(--text); font-size: 19px; font-weight: 500; margin-top: 14px; letter-spacing: -.01em; }
   .org { margin-top: 4px; font-size: 15px; }
   .now { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
-  .now i { width: 7px; height: 7px; border-radius: 50%; background: var(--text); opacity: .8; animation: pulse 2.4s ease-in-out infinite; }
-  .now a { color: var(--text); border-bottom: 1px solid var(--faint); } .now a:hover { border-color: var(--text); }
+  .now i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); animation: pulse 2.4s ease-in-out infinite; }
+  .now a { color: var(--text); border-bottom: 1px solid var(--accent); } .now a:hover { color: var(--accent-2); }
   @keyframes pulse { 50% { opacity: .25; } }
 
   .nav { list-style: none; margin-top: 56px; display: grid; gap: 2px; }
   .nav a { display: inline-flex; align-items: center; gap: 16px; padding: 10px 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); transition: color .2s; }
   .nav a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .25s ease, background .2s; }
-  .nav a:hover, .nav a.active { color: var(--text); }
+  .nav a:hover, .nav a.active { color: var(--accent-2); }
   .nav a:hover::before, .nav a.active::before { width: 64px; }
 
   .side-foot { display: grid; gap: 22px; }
@@ -66,12 +72,12 @@
   .btn { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text);
          border: 1px solid var(--line); background: transparent; cursor: pointer; font-family: inherit; transition: border-color .2s, background .2s; }
   .btn:hover { border-color: var(--faint); background: var(--hover); }
-  .btn.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .btn.solid:hover { opacity: .88; background: var(--text); }
+  .btn.solid { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); border-color: transparent; font-weight: 600; box-shadow: 0 8px 24px -10px var(--accent); }
+  .btn.solid:hover { opacity: .92; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
   .btn .icon { width: 16px; height: 16px; }
   .socials { display: flex; align-items: center; gap: 18px; }
   .socials a, .socials button { color: var(--faint); transition: color .2s, transform .2s; background: none; border: 0; cursor: pointer; display: inline-flex; }
-  .socials a:hover, .socials button:hover { color: var(--text); transform: translateY(-2px); }
+  .socials a:hover, .socials button:hover { color: var(--accent-2); transform: translateY(-2px); }
   .socials .icon { width: 21px; height: 21px; }
   .socials .sep { width: 1px; height: 18px; background: var(--line); }
   .sun { display: none; } [data-theme="light"] .sun { display: block; } [data-theme="light"] .moon { display: none; }
@@ -89,23 +95,24 @@
   .rows:hover .row { opacity: .5; }
   .rows:hover .row:hover { opacity: 1; background: var(--hover); border-color: var(--hover-line); }
   .when { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding-top: 3px; }
-  .what h3 { color: var(--text); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+  .what h3 { color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
   .what h3 .at { color: var(--muted); font-weight: 400; }
   .what h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
   .arrow { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -1px; transition: transform .2s; }
   .row:hover .arrow { transform: translate(3px, -3px); }
+  .row:hover .what h3 { color: var(--accent-2); } .row:hover .what h3 .at { color: var(--muted); }
   .what p { font-size: 14.5px; margin-top: 8px; }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .tags li { font-size: 12px; font-weight: 500; color: var(--text); background: var(--tag); padding: 3px 11px; border-radius: 999px; }
-  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; font-size: 14.5px; font-weight: 500; color: var(--text); }
+  .tags li { font-size: 12.5px; font-weight: 500; color: var(--accent-2); background: var(--tag); padding: 3px 11px; border-radius: 999px; }
+  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; font-size: 15px; font-weight: 500; color: var(--accent-2); }
   .more span { border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .more:hover span { border-color: var(--text); }
+  .more:hover span { border-color: var(--accent-2); }
   .more .arrow { transition: transform .2s; } .more:hover .arrow { transform: translateX(4px); }
 
   /* projects */
   .feature { display: block; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 18px; transition: border-color .25s, transform .35s cubic-bezier(.2,.7,.2,1); }
   .feature img { width: 100%; aspect-ratio: 1917 / 840; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .feature:hover { border-color: var(--faint); }
+  .feature:hover { border-color: var(--accent); box-shadow: 0 20px 60px -30px var(--accent); }
   .feature:hover img { transform: scale(1.02); }
   .feature-row { margin-bottom: 28px; }
   .row.proj { grid-template-columns: 140px 1fr; }
@@ -115,7 +122,7 @@
   .gh { margin-top: 36px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; display: block; transition: border-color .2s; }
   .gh:hover { border-color: var(--faint); }
   .gh img { width: 100%; height: auto; }
-  [data-theme="dark"] .gh img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+  [data-theme="dark"] .gh img { filter: brightness(.95) contrast(1.05); background: #f4f7ff; border-radius: 6px; padding: 8px; }
   .gh div { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; }
   .gh.failed img { display: none; }
 
@@ -131,7 +138,7 @@
 
   /* contact */
   .big-mail { display: inline-block; color: var(--text); font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.3; border-bottom: 1px solid var(--line); transition: border-color .2s; word-break: break-all; }
-  .big-mail:hover { border-color: var(--text); }
+  .big-mail:hover { border-color: var(--accent-2); color: var(--accent-2); }
   .contact-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   footer { font-size: 13px; color: var(--faint); padding-top: 24px; border-top: 1px solid var(--line); }
 
@@ -143,7 +150,7 @@
   .lightbox.open { display: flex; animation: lbIn .2s ease; }
   .lightbox img { max-height: 88vh; border-radius: 8px; }
   @keyframes lbIn { from { opacity: 0; } }
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 16px); opacity: 0; z-index: 60; padding: 10px 16px; border-radius: 8px;
+  .toast { font-family: inherit; position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 16px); opacity: 0; z-index: 60; padding: 10px 16px; border-radius: 8px;
            background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 500; transition: all .25s; pointer-events: none; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -335,7 +342,7 @@
       </ol>
 
       <a class="gh fade" id="gh" href="https://github.com/dyamess" target="_blank" rel="noopener">
-        <img src="https://ghchart.rshah.org/171717/dyamess" alt="GitHub contribution graph for dyamess" loading="lazy" onerror="this.parentNode.classList.add('failed')">
+        <img src="https://ghchart.rshah.org/2563eb/dyamess" alt="GitHub contribution graph for dyamess" loading="lazy" onerror="this.parentNode.classList.add('failed')">
         <div><span>GitHub activity, past year</span><span class="mono">@dyamess ↗</span></div>
       </a>
     </section>
